@@ -1,26 +1,45 @@
+import sqlite3
+
+conn = sqlite3.connect('exercise.db')
+c = conn.cursor()
+
+
+try:
+    c.execute("SELECT * FROM exercise")
+except:
+    c.execute("""CREATE TABLE exercise(
+    exercise_name text,
+    muscle_group text
+    )""")
+
+
 _exercises = []
 _muscle = ["Chest","Shoulders","Triceps","Back","Biceps","Legs","Abs"]
-
-class Exercise:
-    def __init__(self,_name,_muscleGroup):
-        self._name = _name
-        self._muscleGroup = _muscleGroup
 
 
 def main_menu():
     for muscle in _muscle:
-        print(f"\n{muscle}")
-        for exercise in _exercises:
-            if muscle == exercise._muscleGroup:
-                print(exercise._name)
+        print("\n",muscle)
+        with conn:
+            c.execute("""SELECT exercise_name FROM exercise
+            WHERE muscle_group = :muscle;
+            """,{'muscle':muscle})
+            exercises_rows = c.fetchall()
+            for row in exercises_rows:
+                print(row[0])
+            
+           
             
     
     print("Your options are listed below: ")
     print("1. Add new exercise")
+    print("2. Delete existent exercise")
 
     _mainMenuSelection = int(input("Choose an option from above: "))
     if _mainMenuSelection == 1:
         _exerciseCreator()
+    elif _mainMenuSelection == 2:
+        _deleteExercise()
 
     
 
@@ -49,9 +68,14 @@ def _exerciseCreator():
         _muscle = "Legs"
     elif _muscle == 7:
         _muscle = "Abs"
-    _newExercise = Exercise(_exerciseName,_muscle)
-    _exercises.append(_newExercise)
+    with conn:
+        c.execute("INSERT INTO exercise VALUES(:name,:muscle)", {'name':_exerciseName, 'muscle':_muscle})
 
+def _deleteExercise():
+    _exerciseToDelete = input("What's the exercise's name? | ")
+    c.execute("""DELETE FROM exercise
+    WHERE :exercise = exercise_name
+    """,{'exercise':_exerciseToDelete})
     
 while True:   
     main_menu()
