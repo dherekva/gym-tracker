@@ -11,9 +11,10 @@ I created this project as a way to improve my Python programming skills while bu
 * Create exercises
 * Assign exercises to muscle groups
 * Display exercises organised by muscle group
-* Delete exercises
+* Delete exercises using their ID
 * Store data permanently using SQLite
 * Automatically create the database if it doesn't exist
+* Use primary keys and foreign keys to organise database relationships
 
 ## Technologies
 
@@ -22,8 +23,7 @@ I created this project as a way to improve my Python programming skills while bu
 
 ## Future improvements
 
-* Add exercise IDs
-* Delete exercises by ID
+* Add error handling
 * Create workout logging
 * Track sets, reps, and weights
 * Add progress statistics
